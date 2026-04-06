@@ -1,0 +1,18 @@
+PROMPT MAESTRO PARA LOVABLE / BASE44
+(Copia y pega este texto exacto en tu herramienta de IA cuando quieras generar una página nueva para un cliente)
+
+---
+"Actúa como un desarrollador web experto en conversiones y construye una Landing Page (una sola página) para [INSERTAR NOMBRE DEL NEGOCIO], que se dedican a [INSERTAR NICHO, ej: Plomería]. 
+
+REGLAS DE DISEÑO:
+1. Cero distracciones. No quiero múltiples páginas, no quiero un menú complejo. 
+2. Tema oscuro o premium, utilizando los colores [INSERTAR COLORES o dejar que la IA elija]. Debe verse moderno, rápido y funcional.
+3. Botones de 'Llamada a la Acción' gigantes y pegajosos, enfocados en capturar el correo y teléfono del cliente (Ej: 'Pedir Presupuesto Gratis').
+
+ESTRUCTURA DE LA PÁGINA (SISTEMA C.P.R.):
+- HEADER: Logo del negocio a la izquierda, y un botón brillante de "Llama Ahora: [INSERTAR TELEFONO]" a la derecha. Pon un badge pequeño que diga '🇪🇸 Hablamos Español' cerca.
+- HERO SECTION: Un título agresivo sobre resolver el problema del cliente, un subtítulo de autoridad (ej. más de X años de experiencia), y un FORMULARIO DE CAPTURA incrustado directamente en la primera pantalla pidiendo Nombre, Teléfono y Servicio.
+- SOCIAL PROOF: Una sección rápida mencionando sus reseñas o años de experiencia.
+- BOT DE IA PLACEHOLDER: En la esquina inferior derecha, diseña un botón flotante que parezca un chatbot de inteligencia artificial con un texto emergente que diga: ¿Preguntas? ¡Hablemos!
+
+Genera el código en HTML, CSS y un poco de JS para las animaciones. No uses frameworks externos pesados."

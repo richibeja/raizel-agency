@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gonzalez Contractors | Remodeling & Concrete San Antonio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #991B1B; /* Aggressive Contractor Red/Maroon */
+            --dark: #111827; 
+            --light: #F3F4F6;
+            --accent: #F59E0B; /* Star Gold */
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        body { background-color: var(--light); color: var(--dark); line-height: 1.6; }
+        
+        /* HEADER */
+        header {
+            background-color: var(--dark);
+            padding: 1rem 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 4px solid var(--primary);
+        }
+        .logo-box {
+            display: flex; align-items: center; gap: 10px; color: white; font-weight: 900; font-size: 1.5rem; text-transform: uppercase;
+        }
+        .contact-pill {
+            display: flex; align-items: center; gap: 15px;
+        }
+        .esp-text { color: #9CA3AF; font-size: 0.85rem; font-weight: 600; }
+        .call-btn {
+            background: var(--primary); color: white; padding: 0.8rem 1.5rem; border-radius: 4px; text-decoration: none; font-weight: 800; font-size: 1.1rem; box-shadow: 0 4px 6px rgba(153, 27, 27, 0.3);
+        }
+
+        /* HERO - C.P.R. CAPTURE */
+        .hero {
+            display: flex; align-items: center; justify-content: center; min-height: 85vh;
+            background: linear-gradient(rgba(17, 24, 39, 0.85), rgba(17, 24, 39, 0.75)), url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80') center/cover;
+            padding: 2rem 5%;
+        }
+        .hero-container {
+            display: flex; max-width: 1200px; width: 100%; gap: 3rem; align-items: center;
+        }
+        .hero-text { flex: 1.2; color: white; }
+        .trust-badges { display: flex; gap: 15px; margin-bottom: 1.5rem; flex-wrap: wrap; }
+        .badge { background: rgba(255,255,255,0.1); padding: 5px 12px; border-radius: 50px; font-size: 0.85rem; border: 1px solid rgba(255,255,255,0.2); font-weight: 600; display: flex; align-items: center; gap: 5px;}
+        .hero h1 { font-size: 3.5rem; font-weight: 900; line-height: 1.1; margin-bottom: 1rem; text-transform: uppercase; }
+        .hero h1 span { color: var(--primary); }
+        .hero p { font-size: 1.2rem; color: #D1D5DB; margin-bottom: 2rem; border-left: 4px solid var(--accent); padding-left: 15px; }
+
+        .capture-form {
+            flex: 0.8; background: white; padding: 2.5rem; border-radius: 8px; border-top: 6px solid var(--primary);
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+        }
+        .capture-form h3 { font-size: 1.5rem; font-weight: 800; margin-bottom: 0.5rem; text-align: center;}
+        .capture-form p { text-align: center; color: #4B5563; font-size: 0.9rem; margin-bottom: 1.5rem; }
+        .capture-form input, .capture-form select {
+            width: 100%; padding: 1rem; margin-bottom: 1rem; border: 1px solid #D1D5DB; border-radius: 4px; font-weight: 600;
+        }
+        .capture-form button {
+            width: 100%; background: var(--accent); color: var(--dark); border: none; padding: 1rem; font-size: 1.2rem; font-weight: 900; text-transform: uppercase; cursor: pointer; border-radius: 4px; transition: transform 0.2s;
+        }
+        .capture-form button:hover { transform: scale(1.02); }
+
+        /* SERVICES & LOCATIONS */
+        .details-section { padding: 5rem 5%; background: white; }
+        .section-header { text-align: center; margin-bottom: 3rem; }
+        .section-header h2 { font-size: 2.5rem; font-weight: 900; text-transform: uppercase; color: var(--dark); }
+        
+        .services-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; max-width: 1200px; margin: 0 auto 4rem;
+        }
+        .service-card {
+            padding: 2rem; background: var(--light); border-left: 4px solid var(--primary);
+        }
+        .service-card h4 { font-size: 1.3rem; margin-bottom: 1rem; color: var(--dark); font-weight: 800;}
+        .service-card p { color: #4B5563; font-size: 0.95rem;}
+
+        .locations {
+            background: var(--dark); color: white; text-align: center; padding: 3rem; border-radius: 8px; max-width: 1200px; margin: 0 auto;
+        }
+        .locations h3 { color: var(--accent); font-size: 1.5rem; margin-bottom: 1rem; text-transform: uppercase; }
+
+        /* REVIEWS (SOCIAL PROOF) */
+        .reviews-section { padding: 5rem 5%; background: var(--light); }
+        .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; max-width: 1200px; margin: 0 auto; }
+        .review-card { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .stars { color: var(--accent); font-size: 1.2rem; margin-bottom: 1rem; }
+        .review-text { font-style: italic; color: #4B5563; margin-bottom: 1rem; }
+        .reviewer { font-weight: 800; font-size: 0.9rem; }
+
+        /* AI WIDGET */
+        .floating-widget {
+            position: fixed; bottom: 30px; right: 30px; display: flex; align-items: center; gap: 10px; z-index: 1000;
+        }
+        .widget-bubble {
+            background: white; padding: 10px 15px; border-radius: 8px; font-weight: 800; box-shadow: 0 4px 10px rgba(0,0,0,0.1); border-left: 3px solid var(--primary);
+        }
+        .widget-icon {
+            background: var(--primary); color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 1.5rem; box-shadow: 0 4px 15px rgba(153, 27, 27, 0.4); animation: bounce 2s infinite; cursor: pointer;
+        }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+        @media(max-width: 900px) {
+            .hero-container { flex-direction: column; }
+            .hero h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-box">🔨 GONZALEZ CONTRACTORS</div>
+        <div class="contact-pill">
+            <span class="esp-text">🇪🇸 Hablamos Español</span>
+            <a href="tel:+12109197680" class="call-btn">Llama: (210) 919-7680</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-text">
+                <div class="trust-badges">
+                    <span class="badge">⭐ 56 Reseñas en Google</span>
+                    <span class="badge">🏆 A+ BBB Rated</span>
+                    <span class="badge">📍 San Antonio, TX</span>
+                </div>
+                <h1>Remodelamos Casas. <br><span>Construimos Confianza.</span></h1>
+                <p>Tu proyecto, hecho rápido y bien. Expertos en concreto, plomería, pintura y remodelaciones generales residenciales.</p>
+            </div>
+            
+            <div class="capture-form">
+                <h3>Obtén tu Estimado Rápido</h3>
+                <p>Deja tus datos y te contactaremos en menos de 5 minutos.</p>
+                <form onsubmit="event.preventDefault(); alert('🚀 Lead Capturado por el Sistema AI.');">
+                    <input type="text" placeholder="Tu Nombre Completo" required>
+                    <input type="tel" placeholder="Número de Teléfono" required>
+                    <select required>
+                        <option value="">¿Qué trabajo necesitas?</option>
+                        <option value="concreto">Concreto / Driveways</option>
+                        <option value="remodelacion">Remodelación de Casa</option>
+                        <option value="plomeria">Arreglos de Plomería</option>
+                        <option value="pintura">Pintura (Interior/Exterior)</option>
+                    </select>
+                    <button type="submit">Solicitar Cotización Ahora</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHAT WE DO & WHERE -->
+    <section class="details-section">
+        <div class="section-header">
+            <h2>Nuestros Oficios y Especialidades</h2>
+            <p>Trabajo hecho a mano, con los mejores materiales.</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <h4>🏠 Remodelación de Casas</h4>
+                <p>Desde cocinas hasta baños. Transformamos tu hogar respetando tus tiempos y tu presupuesto de manera estricta.</p>
+            </div>
+            <div class="service-card">
+                <h4>🚰 Plomería Profesional</h4>
+                <p>Instalaciones, reparaciones y arreglos manuales. Solucionamos problemas de agua antes de que se vuelvan costosos.</p>
+            </div>
+            <div class="service-card">
+                <h4>🧱 Concreto y Driveways</h4>
+                <p>Vaciado de concreto de alta resistencia para entradas de autos, patios y cimientos que duran toda la vida.</p>
+            </div>
+            <div class="service-card">
+                <h4>🎨 Pintura y Acabados</h4>
+                <p>Pintura interior y exterior con atención meticulosa al detalle para revivir completamente la fachada de tu casa.</p>
+            </div>
+        </div>
+
+        <div class="locations">
+            <h3>📍 Áreas que Cubrimos</h3>
+            <p>Damos servicio a toda la zona metropolitana de <strong>San Antonio, Texas City, New Braunfels</strong> y ciudades aledañas. Vamos a donde tu proyecto nos necesite.</p>
+        </div>
+    </section>
+
+    <!-- GOOGLE REVIEWS SECTION (RETAIN/PULL FACTOR) -->
+    <section class="reviews-section">
+        <div class="section-header">
+            <h2>Lo que dicen en Google (56 Reseñas)</h2>
+            <p style="color: var(--primary); font-weight: bold; font-size: 1.2rem;">⭐⭐⭐⭐⭐ 4.9/5 Promedio</p>
+        </div>
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">"Hicieron mi driveway de concreto en tiempo récord. Edwin es un profesional. El precio fue justo y dejaron todo súper limpio."</p>
+                <p class="reviewer">- Carlos M., San Antonio</p>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">"Tuve una emergencia de plomería y arreglaron también el cuarto de baño completo. 100% recomendados, hablan español perfectamente."</p>
+                <p class="reviewer">- Maria G., Texas City</p>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">"No dudaron en venir desde lejos para mi remodelación. Son rápidos, honestos. Definitivamente volveré a llamarlos."</p>
+                <p class="reviewer">- Robert Johnson</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI AGENT WIDGET -->
+    <div class="floating-widget">
+        <div class="widget-bubble">¿Necesitas un estimado?</div>
+        <div class="widget-icon">💬</div>
+    </div>
+
+</body>
+</html>

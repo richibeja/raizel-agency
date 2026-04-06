@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trevino's Auto Sales & Auto Repair | Smart Auto Care San Antonio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@700;900&family=Roboto:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-red: #cc0000; /* Matching the sign's red */
+            --yellow-accent: #ffcc00; /* Matching the sign's yellow */
+            --dark: #1a1a1a;
+            --light: #f4f4f4;
+            --white: #ffffff;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Roboto', sans-serif; }
+        h1, h2, h3, h4 { font-family: 'Roboto Condensed', sans-serif; text-transform: uppercase; letter-spacing: -0.5px; }
+        body { background-color: var(--light); color: var(--dark); line-height: 1.5; }
+
+        /* HEADER */
+        header { background: var(--dark); color: white; padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; border-bottom: 5px solid var(--primary-red); position: sticky; top: 0; z-index: 1000; }
+        .logo-area { display: flex; align-items: center; gap: 15px; }
+        .logo-txt { font-size: 1.8rem; font-weight: 900; line-height: 1; }
+        .logo-txt span { color: var(--yellow-accent); display: block; font-size: 0.9rem; letter-spacing: 2px; }
+        .nav-right { display: flex; align-items: center; gap: 20px; }
+        .finance-badge { background: var(--yellow-accent); color: var(--dark); padding: 4px 12px; border-radius: 4px; font-size: 0.8rem; font-weight: 800; text-transform: uppercase; }
+        .whatsapp-top { color: #25D366; text-decoration: none; font-size: 1.5rem; display: flex; align-items: center; }
+        .esp-pill { background: #3b5998; color: white; padding: 4px 12px; border-radius: 4px; font-size: 0.8rem; font-weight: 700; display: flex; align-items: center; gap: 5px; text-decoration: none; }
+        .phone-link { color: var(--yellow-accent); text-decoration: none; font-size: 1.4rem; font-weight: 900; }
+
+        /* HERO - THE "LEAD MACHINE" */
+        .hero { 
+            min-height: 90vh; display: flex; align-items: center; justify-content: center; 
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1517524008697-84bbe3c3fd98?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80') center/cover;
+            padding: 2rem 5%;
+        }
+        .hero-layout { display: flex; max-width: 1200px; width: 100%; gap: 4rem; align-items: center; }
+        .hero-copy { flex: 1.2; color: white; }
+        .hero-copy h1 { font-size: 4.5rem; line-height: 0.9; margin-bottom: 1.5rem; }
+        .hero-copy h1 mark { background: var(--primary-red); color: white; padding: 0 10px; }
+        .hero-copy p { font-size: 1.3rem; margin-bottom: 2.5rem; color: #ccc; border-left: 5px solid var(--yellow-accent); padding-left: 20px; }
+
+        .cpr-form-box { 
+            flex: 0.8; background: var(--white); padding: 3rem 2.5rem; border-radius: 8px; 
+            box-shadow: 0 30px 60px -12px rgba(0,0,0,0.5); border-top: 8px solid var(--primary-red);
+        }
+        .cpr-form-box h3 { font-size: 1.8rem; margin-bottom: 1rem; text-align: center; color: var(--dark); }
+        .cpr-form-box p { text-align: center; color: #666; margin-bottom: 2rem; font-weight: 600; }
+        .cpr-form-box input, .cpr-form-box select { 
+            width: 100%; padding: 1.2rem; margin-bottom: 1rem; border: 2px solid #ddd; border-radius: 6px; font-size: 1rem; font-weight: 700;
+        }
+        .cpr-form-box button { 
+            width: 100%; background: var(--primary-red); color: white; border: none; padding: 1.2rem; font-size: 1.3rem; font-weight: 900; cursor: pointer; border-radius: 6px; transition: 0.3s;
+        }
+        .cpr-form-box button:hover { background: #aa0000; transform: scale(1.02); }
+
+        /* THE "AI RECEPTIONIST" SELL (RETAINER FOCUS) */
+        .ai-pitch { padding: 6rem 5%; background: var(--white); text-align: center; }
+        .ai-card { 
+            max-width: 900px; margin: 0 auto; background: var(--dark); color: white; padding: 4rem; border-radius: 12px; position: relative; overflow: hidden;
+            border: 2px solid var(--yellow-accent);
+        }
+        .ai-card h2 { font-size: 2.5rem; margin-bottom: 1.5rem; color: var(--yellow-accent); }
+        .ai-card p { font-size: 1.2rem; color: #aaa; margin-bottom: 2rem; max-width: 700px; margin-left: auto; margin-right: auto; }
+        .ai-demo-btn { 
+            background: var(--white); color: var(--dark); padding: 1rem 2rem; border-radius: 50px; text-decoration: none; font-weight: 900; display: inline-flex; align-items: center; gap: 10px;
+            box-shadow: 0 0 20px rgba(255, 204, 0, 0.3);
+        }
+
+        /* SERVICES GRID (FROM THE SIGN) */
+        .services-area { padding: 6rem 5%; background: #eee; }
+        .section-title { text-align: center; font-size: 3rem; margin-bottom: 4rem; color: var(--dark); }
+        .service-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; max-width: 1200px; margin: 0 auto; }
+        .s-item { background: white; padding: 2rem; border-left: 6px solid var(--primary-red); box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .s-item h4 { font-size: 1.4rem; margin-bottom: 0.8rem; color: var(--primary-red); }
+        .s-item p { color: #555; font-weight: 600; }
+
+        /* FOOTER */
+        footer { background: var(--dark); color: #888; padding: 4rem 5%; text-align: center; }
+        .social-link { color: #3b5998; text-decoration: none; font-weight: 800; font-size: 1.1rem; margin-top: 1rem; display: block; }
+
+        /* FLOATING AI WIDGET */
+        .ai-widget { position: fixed; bottom: 40px; right: 40px; z-index: 1000; }
+        .widget-circle { 
+            width: 75px; height: 75px; background: var(--primary-red); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; border: 4px solid var(--yellow-accent);
+            cursor: pointer; box-shadow: 0 10px 30px rgba(0,0,0,0.3); animation: pulse 2s infinite;
+        }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+
+        .inventory-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; max-width: 1200px; margin: 4rem auto; padding: 0 5%; }
+        .car-card { background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); border-bottom: 5px solid var(--primary-red); }
+        .car-details { padding: 1.5rem; }
+        .car-details h4 { color: var(--dark); margin-bottom: 0.5rem; font-size: 1.2rem; }
+        .car-price { font-size: 1.5rem; font-weight: 900; color: var(--primary-red); margin-bottom: 1rem; }
+        .car-specs { list-style: none; font-size: 0.85rem; color: #555; font-weight: 600; margin-bottom: 1rem; }
+        .car-specs li { margin-bottom: 5px; display: flex; align-items: center; gap: 5px; }
+
+        @media (max-width: 900px) {
+            .hero-layout { flex-direction: column; text-align: center; }
+            .hero-copy h1 { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-area">
+            <div class="logo-txt">TREVINO's <span>AUTO SALES & REPAIR</span></div>
+        </div>
+        <div class="nav-right">
+            <div class="finance-badge">💰 We Finance!</div>
+            <a href="https://wa.me/12108034603" target="_blank" class="whatsapp-top">🟢</a>
+            <a href="https://www.facebook.com/trevinosautosalesandutorepair" target="_blank" class="esp-pill">🔵 Facebook Official</a>
+            <a href="tel:2108034603" class="phone-link">(210) 803-4603</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-layout">
+            <div class="hero-copy">
+                <h1>WE FIX IT <br><mark>FAST & RIGHT.</mark></h1>
+                <p>Expert Mechanics in San Antonio. From Brakes to A/C Repair, we get you back on the road without the dealership headache.</p>
+                <div style="display: flex; gap: 15px; margin-top: 2rem;">
+                    <span style="background: rgba(255,204,0,0.2); color: var(--yellow-accent); padding: 5px 15px; border-radius: 50px; font-weight: 800;">📍 McMullen Dr, San Antonio</span>
+                </div>
+            </div>
+            
+            <div class="cpr-form-box">
+                <h3>Get an Instant Estimate</h3>
+                <p>Fill out the form below and our AI will prioritize your repair.</p>
+                <form onsubmit="event.preventDefault(); alert('🚀 Lead captured! AI Receptionist is notifying the team.');">
+                    <input type="text" placeholder="Full Name" required>
+                    <input type="tel" placeholder="Phone Number" required>
+                    <select required>
+                        <option value="">What needs fixing?</option>
+                        <option value="brakes">Brakes & Suspension</option>
+                        <option value="ac">A/C Repair</option>
+                        <option value="oil">Oil Change & Tune-Ups</option>
+                        <option value="engine">Engine Issues / Lights On</option>
+                    </select>
+                    <button type="submit">Contact Me in 5 Minutes</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURED INVENTORY (REAL DATA FROM FACEBOOK) -->
+    <section class="inventory-area" style="padding: 6rem 5% 2rem;">
+        <h2 class="section-title">Special Cash Deals</h2>
+        <div class="inventory-grid">
+            <!-- CAR 1: Mitsubishi Outlander (Black - 2018) -->
+            <div class="car-card">
+                <div style="height: 220px; background: #ddd url('https://cars.usnews.com/static/images/Auto/izmo/Colors/mitsubishi_18outlandergtod3ra_labroadorblackmetallic.jpg') center/cover;"></div>
+                <div class="car-details">
+                    <h4>2018 Mitsubishi Outlander</h4>
+                    <div class="car-price">$5,788 CASH 💰</div>
+                    <ul class="car-specs">
+                        <li>🦋 125k Miles</li>
+                        <li>🦋 Super Cold AC</li>
+                        <li>🦋 Clean Interior & Title</li>
+                        <li>🦋 Gas Saver / Bluetooth</li>
+                    </ul>
+                    <a href="tel:2108034603" style="color: var(--primary-red); font-weight: 800; text-decoration: none;">I'm Interested →</a>
+                </div>
+            </div>
+            <!-- CAR 2: Acura MDX (White - 2011) -->
+            <div class="car-card">
+                <div style="height: 220px; background: #ddd url('https://www.abzmotors.com/imagetag/3117/main/l/Used-2011-Acura-MDX-TechEntertainment-Pkg-1724533511.jpg') center/cover;"></div>
+                <div class="car-details">
+                    <h4>2011 Acura MDX</h4>
+                    <div class="car-price">$5,199 CASH 💰</div>
+                    <ul class="car-specs">
+                        <li>✅ 208k Miles</li>
+                        <li>✅ Back-up Camera</li>
+                        <li>✅ Power Locks & Windows</li>
+                        <li>✅ Super Clean Interior</li>
+                    </ul>
+                    <a href="tel:2108034603" style="color: var(--primary-red); font-weight: 800; text-decoration: none;">I'm Interested →</a>
+                </div>
+            </div>
+            <!-- CAR 3: Nissan Versa (Silver - 2017) -->
+            <div class="car-card">
+                <div style="height: 220px; background: #ddd url('https://hips.hearstapps.com/hmg-prod/amv-prod-cad-assets/wp-content/uploads/2017/06/2017-Nissan-Versa-106.jpg?crop=0.575xw:0.940xh;0.133xw,0.0604xh&resize=1200:*') center/cover;"></div>
+                <div class="car-details">
+                    <h4>2017 Nissan Versa</h4>
+                    <div class="car-price">$5,299 CASH 💰</div>
+                    <ul class="car-specs">
+                        <li>🤩 103k Miles</li>
+                        <li>🤩 Back-up Camera</li>
+                        <li>🤩 Super Clean Interior</li>
+                        <li>🤩 Power Locks / Cold AC</li>
+                    </ul>
+                    <a href="tel:2108034603" style="color: var(--primary-red); font-weight: 800; text-decoration: none;">I'm Interested →</a>
+                </div>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 2rem;">
+            <p style="font-weight: 800; color: var(--dark);">🚘 WE FINANCE EVERYONE! Hablamos Español.</p>
+        </div>
+    </section>
+
+    <!-- AI VALUE PROP SECTION (THE RECEPTIONIST SELL) -->
+    <section class="ai-pitch">
+        <div class="ai-card">
+            <h2>Under the car? No problem.</h2>
+            <p>We know our mechanics have their hands full of grease. That's why we use our <strong>24/7 AI Receptionist</strong> to answer your calls and schedule your repairs instantly. Never miss a customer again.</p>
+            <a href="#" class="ai-demo-btn">⚡ Test Our Voice AI Agent</a>
+        </div>
+    </section>
+
+    <!-- REAL SERVICES FROM THE SIGN -->
+    <section class="services-area">
+        <h2 class="section-title">Professional Services</h2>
+        <div class="service-grid">
+            <div class="s-item">
+                <h4>🛑 BRAKES</h4>
+                <p>Full inspection and pad/rotor replacement for your safety.</p>
+            </div>
+            <div class="s-item">
+                <h4>🛢️ OIL CHANGE</h4>
+                <p>Quick service to keep your engine running smooth.</p>
+            </div>
+            <div class="s-item">
+                <h4>❄️ A/C REPAIR</h4>
+                <p>Don't sweat the Texas heat. We fix compressors and leaks fast.</p>
+            </div>
+            <div class="s-item">
+                <h4>⚙️ TUNE-UPS</h4>
+                <p>General maintenance to extend the life of your vehicle.</p>
+            </div>
+            <div class="s-item">
+                <h4>🏢 AUTO SALES</h4>
+                <p>Quality pre-owned vehicles you can trust.</p>
+            </div>
+            <div class="s-item">
+                <h4>🛠️ SUSPENSION</h4>
+                <p>Smoothing out your ride on San Antonio roads.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>241 S General McMullen Dr, San Antonio, TX 78237 | (210) 803-4603</p>
+        <a href="https://www.facebook.com/trevinosautosalesandutorepair" target="_blank" class="social-link">Visit our Facebook for more photos</a>
+        <p style="margin-top: 2rem; font-size: 0.7rem;">Powered by Raizel IA Agency | Smart Automation for Small Business</p>
+    </footer>
+
+    <!-- FLOATING BUTTONS -->
+    <div class="ai-widget" style="bottom: 190px;">
+        <div style="background: #25D366; color: white; padding: 10px 15px; border-radius: 8px; font-weight: 800; font-size: 0.8rem; margin-bottom: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+            ¿Prefieres WhatsApp? ✅
+        </div>
+        <a href="https://wa.me/12108034603" target="_blank" style="text-decoration: none;">
+            <div class="widget-circle" style="background: #25D366; border-color: white;">💬</div>
+        </a>
+    </div>
+
+    <div class="ai-widget">
+        <div style="background: white; color: var(--dark); padding: 10px 15px; border-radius: 8px; font-weight: 800; font-size: 0.8rem; margin-bottom: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); border-left: 4px solid var(--primary-red);">
+            ¿Buscas auto o reparación? 👨‍🔧
+        </div>
+        <div class="widget-circle">🚘</div>
+    </div>
+
+</body>
+</html>

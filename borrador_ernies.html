@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ernie's Auto Service | Trusted Auto Repair & Diagnostics</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,400;0,700;0,900;1,700&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0f172a; /* Tech/Garage Dark Blue */
+            --bg-light: #f8fafc;
+            --primary: #dc2626; /* Engine Red */
+            --primary-hover: #b91c1c;
+            --accent: #facc15; /* Warning Yellow */
+            --text-dark: #1e293b;
+            --text-light: #cbd5e1;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Roboto', sans-serif; background-color: var(--bg-light); color: var(--text-dark); line-height: 1.6; }
+        h1, h2, h3, h4 { font-family: 'Roboto Condensed', sans-serif; text-transform: uppercase; }
+
+        /* HEADER */
+        header {
+            background-color: var(--bg-dark); color: white;
+            padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 3px solid var(--primary);
+            position: sticky; top: 0; z-index: 100;
+        }
+        .logo { font-size: 1.8rem; font-weight: 900; letter-spacing: 1px; display: flex; align-items: center; gap: 10px; }
+        .logo span { color: var(--primary); }
+        .contact-header { display: flex; align-items: center; gap: 20px; }
+        .call-now {
+            background: var(--primary); color: white; text-decoration: none; padding: 0.6rem 1.5rem; border-radius: 4px; font-weight: 700; font-size: 1.1rem; transition: background 0.3s;
+        }
+        .call-now:hover { background: var(--primary-hover); }
+
+        /* HERO SECTION */
+        .hero {
+            min-height: 85vh;
+            display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(to right, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.7)), 
+                        url('https://images.unsplash.com/photo-1549419142-fbbc62bbf1dd?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80') center/cover;
+            padding: 4rem 5%; color: white;
+        }
+        .hero-layout {
+            max-width: 1200px; width: 100%; display: flex; gap: 4rem; align-items: center;
+        }
+        .hero-text { flex: 1.3; }
+        .hero-text h1 { font-size: 4rem; line-height: 1; margin-bottom: 1rem; color: white; }
+        .hero-text h1 span { color: var(--primary); }
+        .hero-text p { font-size: 1.25rem; color: var(--text-light); margin-bottom: 1.5rem; max-width: 600px; }
+        .trust-tags { display: flex; gap: 10px; margin-bottom: 2rem; flex-wrap: wrap;}
+        .tag { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); padding: 5px 15px; border-radius: 50px; font-size: 0.9rem; font-weight: 700; display: flex; align-items: center; gap: 5px;}
+
+        /* CPR FORM */
+        .cpr-card {
+            flex: 0.8; background: white; padding: 2.5rem; border-radius: 8px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+            border-top: 5px solid var(--primary);
+        }
+        .cpr-card h3 { color: var(--bg-dark); font-size: 1.6rem; margin-bottom: 0.5rem; text-align: center; }
+        .cpr-card p { color: #64748b; text-align: center; margin-bottom: 1.5rem; font-size: 0.95rem; }
+        .cpr-form input, .cpr-form select {
+            width: 100%; padding: 1rem; margin-bottom: 1rem; border: 1px solid #cbd5e1; border-radius: 5px; font-weight: 500; outline: none;
+        }
+        .cpr-form input:focus, .cpr-form select:focus { border-color: var(--primary); }
+        .cpr-form button {
+            width: 100%; background: var(--accent); color: var(--bg-dark); border: none; padding: 1rem; font-size: 1.2rem; font-weight: 900; text-transform: uppercase; cursor: pointer; border-radius: 5px; transition: transform 0.2s;
+        }
+        .cpr-form button:hover { transform: translateY(-2px); }
+
+        /* SERVICES */
+        .services { padding: 6rem 5%; background: var(--bg-light); text-align: center; }
+        .header-title { font-size: 2.5rem; color: var(--bg-dark); margin-bottom: 1rem; }
+        .header-subtitle { color: var(--primary); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4rem; }
+        
+        .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem; max-width: 1200px; margin: 0 auto; }
+        .icon-card {
+            background: white; padding: 2.5rem; border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease; border-bottom: 3px solid transparent; text-align: left;
+        }
+        .icon-card:hover { transform: translateY(-5px); border-bottom-color: var(--primary); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
+        .icon-card h4 { font-size: 1.4rem; color: var(--bg-dark); margin-bottom: 1rem; display: flex; align-items: center; gap: 10px; }
+        .icon-card p { color: #64748b; font-size: 0.95rem; }
+
+        /* REVIEWS / SOCIAL PROOF */
+        .reviews { padding: 6rem 5%; background: var(--bg-dark); color: white; text-align: center; }
+        .reviews .header-title { color: white; }
+        .reviews .header-subtitle { color: var(--accent); }
+        .review-box { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 2rem; border-radius: 8px; text-align: left; }
+        .stars { color: var(--accent); font-size: 1.3rem; margin-bottom: 1rem; }
+        .review-text { font-size: 1rem; color: var(--text-light); font-style: italic; margin-bottom: 1rem; }
+        .review-author { font-weight: 700; font-size: 0.9rem; text-transform: uppercase; color: white; }
+
+        /* FOOTER & WIDGET */
+        footer { background: #020617; color: #475569; text-align: center; padding: 2rem; font-size: 0.9rem; }
+        
+        .ai-widget {
+            position: fixed; bottom: 30px; right: 30px; display: flex; align-items: flex-end; gap: 15px; z-index: 1000;
+        }
+        .widget-msg {
+            background: white; color: var(--bg-dark); padding: 10px 15px; border-radius: 8px; font-weight: 700; box-shadow: 0 10px 15px rgba(0,0,0,0.1); border-top: 3px solid var(--primary); font-size: 0.9rem;
+        }
+        .widget-btn {
+            background: var(--primary); width: 65px; height: 65px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 1.8rem; color: white; box-shadow: 0 4px 15px rgba(220, 38, 38, 0.5); cursor: pointer; animation: pulse 2s infinite;
+        }
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7); } 70% { box-shadow: 0 0 0 15px rgba(220, 38, 38, 0); } 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); } }
+
+        @media (max-width: 900px) {
+            .hero-layout { flex-direction: column; text-align: center; }
+            .trust-tags { justify-content: center; }
+            .hero-text h1 { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">⚙️ ERNIE's <span>AUTO SERVICE</span></div>
+        <div class="contact-header">
+            <span style="font-weight: bold; font-size: 0.9rem; color: #94a3b8;">Hablamos Español</span>
+            <a href="#quote" class="call-now">Call Us Today</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-layout">
+            <div class="hero-text">
+                <div class="trust-tags">
+                    <div class="tag">⭐ Top Rated in Town</div>
+                    <div class="tag">🔧 ASE Certified Mechanics</div>
+                    <div class="tag">🛡️ Real Warranty on Repairs</div>
+                </div>
+                <h1>Honest Repair. <br><span>Zero Bullshit.</span></h1>
+                <p>Don't let car troubles disrupt your life. Get expert diagnostics, fast turnaround, and pricing you can actually trust. We fix what's broken and nothing else.</p>
+            </div>
+            
+            <div class="cpr-card" id="quote">
+                <h3>Priority Appointment</h3>
+                <p>Skip the waiting room. Book your spot now.</p>
+                <form class="cpr-form" onsubmit="event.preventDefault(); alert('🚀 Lead successfully captured by Raizel IA System.');">
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="tel" placeholder="Phone Number" required>
+                    <select required>
+                        <option value="">What's wrong with the car?</option>
+                        <option value="brakes">Brakes & Rotors</option>
+                        <option value="engine">Engine Diagnostics (Check Engine Light)</option>
+                        <option value="ac">A/C & Heating</option>
+                        <option value="oil">Oil Change & Maintenance</option>
+                        <option value="other">Something else</option>
+                    </select>
+                    <button type="submit">Request My Spot Now</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services">
+        <h2 class="header-title">The Services You Actually Need</h2>
+        <div class="header-subtitle">Done right the first time</div>
+        <div class="grid-4">
+            <div class="icon-card">
+                <h4>🛑 Brakes & Rotors</h4>
+                <p>Complete brake system inspection, pad replacement, and rotor resurfacing to keep your family safe on the road.</p>
+            </div>
+            <div class="icon-card">
+                <h4>💻 Engine Diagnostics</h4>
+                <p>Is your Check Engine light on? We use state-of-the-art computer diagnostics to find the exact problem instantly.</p>
+            </div>
+            <div class="icon-card">
+                <h4>❄️ A/C Repair</h4>
+                <p>Texas heat is unforgiving. We fix compressor issues, freon leaks, and blowers so you drive in freezing comfort.</p>
+            </div>
+            <div class="icon-card">
+                <h4>🛢️ Oil & Tune-Ups</h4>
+                <p>Preventative maintenance that extends the life of your engine. Fast, clean, and scheduled around your busy day.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOCIAL PROOF -->
+    <section class="reviews">
+        <h2 class="header-title">Our Reputation Speaks for Itself</h2>
+        <div class="header-subtitle">Google Local Reviews</div>
+        <div class="grid-4">
+            <div class="review-box">
+                <div class="stars">★★★★★</div>
+                <div class="review-text">"Ernie's is the only place I trust in the Valley. They told me my brakes had another 10k miles left instead of trying to upcharge me immediately. Honest guys."</div>
+                <div class="review-author">- Michael T.</div>
+            </div>
+            <div class="review-box">
+                <div class="stars">★★★★★</div>
+                <div class="review-text">"My A/C died in July. They got the car in the next morning and had it blowing ice cold by afternoon. Huge lifesaver."</div>
+                <div class="review-author">- Sarah P.</div>
+            </div>
+            <div class="review-box">
+                <div class="stars">★★★★★</div>
+                <div class="review-text">"Fair pricing and no nonsense. They explained exactly what the diagnostic scanner said and showed me the broken part. 10/10."</div>
+                <div class="review-author">- Juan D.</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Ernie's Auto Service. Designed by Raizel IA Agency. All rights reserved.</p>
+    </footer>
+
+    <!-- AI WIDGET -->
+    <div class="ai-widget">
+        <div class="widget-msg">Got Car Problems? <br>Ask our AI Mechanic 24/7!</div>
+        <div class="widget-btn">🚘</div>
+    </div>
+
+</body>
+</html>
